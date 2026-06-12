@@ -31,9 +31,8 @@ export function useFuelGame() {
     const currentSpeed = fuelSpeed.value + Math.sin(speedVariation) * 0.3;
     fuel.current += currentSpeed;
 
-    if (fuel.current >= 100) {
+    if (fuel.current > 100) {
       fuel.overflow = fuel.current - 100;
-      fuel.current = 100;
     }
 
     animationId = requestAnimationFrame(animate);

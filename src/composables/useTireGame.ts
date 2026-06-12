@@ -48,11 +48,9 @@ export function useTireGame() {
     currentTireIndex.value = tire.id;
     isAnimating.value = true;
 
-    speed = 1.2 + Math.random() * 0.8;
-    direction = Math.random() > 0.5 ? 1 : -1;
-    if (tire.indicatorPosition === 0) {
-      tire.indicatorPosition = direction > 0 ? 0 : 100;
-    }
+    speed = 1.5;
+    direction = 1;
+    tire.indicatorPosition = 0;
 
     animate(tire);
   }
@@ -78,7 +76,7 @@ export function useTireGame() {
       cancelAnimationFrame(animationId);
       animationId = null;
     }
-    isAnimating.value;
+    isAnimating.value = false;
   }
 
   function attemptTire(position: TirePosition): { quality: Quality; penalty: number } {
